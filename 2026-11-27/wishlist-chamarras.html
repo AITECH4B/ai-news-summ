@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operación Chamarra 🧥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --navy:#13235b;--navy-2:#0c1740;--gold:#d4a73c;--gold-soft:#f1dca4;
+  --bg:light-dark(#f6f4ee,#0b1230);--ink:light-dark(#131a33,#f2efe6);--muted:light-dark(#5d6480,#aab1c9);
+  --card:light-dark(#ffffff,#141d45);--line:light-dark(#e6e1d3,#243063)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(900px 380px at 85% -20%,#2a3f8f 0%,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-2));
+  color:#fff;padding:clamp(34px,6vw,72px) max(5vw,18px) clamp(74px,9vw,108px);position:relative;overflow:hidden;border-bottom:3px solid var(--gold)}
+.hero .tag{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px;position:relative}
+.hero h1{font:700 clamp(36px,6.4vw,64px)/1.02 "Fraunces",serif;margin:0 0 16px;text-wrap:balance;max-width:15ch;position:relative}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero p{margin:0;max-width:58ch;font-size:17px;opacity:.94;position:relative}
+.hero p.thanks{margin-top:12px;color:var(--gold-soft);font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative}
+.chip{background:rgba(212,167,60,.12);border:1px solid rgba(212,167,60,.45);color:var(--gold-soft);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.flakes{position:absolute;inset:0;pointer-events:none}
+.flakes span{position:absolute;top:-30px;color:var(--gold);opacity:.22;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(600px) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.flakes span{animation:none}}
+.wrap{max-width:1000px;margin:-44px auto 0;padding:0 max(4vw,12px);position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,24px);padding-bottom:40px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);
+  box-shadow:0 12px 30px rgba(19,35,91,.10);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(19,35,91,.20)}
+.pic{aspect-ratio:1/1;background:#fff;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:clamp(8px,2vw,20px);transition:opacity .25s}
+.pic .fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:#5d6480;font-size:14px;padding:20px;background:#f6f4ee}
+.pic .fallback b{display:block;font-size:44px;margin-bottom:6px}
+.pic.noimg .fallback{display:grid}
+.num{position:absolute;z-index:1;top:10px;left:10px;background:var(--navy);color:var(--gold);font:700 13px "Outfit";
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold)}
+.off{position:absolute;z-index:1;top:10px;right:10px;background:var(--gold);color:var(--navy-2);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.body{padding:clamp(12px,2vw,18px) clamp(12px,2.2vw,20px) clamp(14px,2.2vw,20px);display:flex;flex-direction:column;gap:5px;flex:1}
+.store{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.card h2{font:500 clamp(18px,2.6vw,23px)/1.15 "Fraunces",serif;margin:0;text-wrap:balance}
+.detail{font-size:14px;color:var(--muted);margin:0}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.swatches button{font:500 13px "Outfit";display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.swatches button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.swatches button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.foot{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-weight:700;font-size:19px;white-space:nowrap;line-height:1.2}
+.price s{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.buy{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--navy);
+  padding:9px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:background .2s,color .2s}
+.buy:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-2)}
+.buy.alt{background:transparent;color:var(--navy)}
+:root[data-theme=dark] .buy.alt{color:var(--gold-soft);border-color:var(--gold)}
+@media (prefers-color-scheme:dark){.buy.alt{color:var(--gold-soft);border-color:var(--gold)}.buy{border-color:var(--gold)}}
+.buy:focus-visible,.swatches button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 40px}
+@media(max-width:600px){
+  .card{border-radius:16px}
+  .foot{flex-direction:column;align-items:stretch}
+  .btns{flex-direction:column}
+  .buy{justify-content:center;padding:9px 12px}
+  .price{font-size:17px}
+  .off{font-size:11px;padding:3px 8px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="flakes" aria-hidden="true" id="flakes"></div>
+  <span class="tag">Intercambio navideño</span>
+  <h1>Operación <em>Chamarra</em> 🧥</h1>
+  <p>Ya llegó el frío y mi chamarra actual ya pidió su jubilación 😅. Les dejo varias opciones para que no batallen: escojan la que más les guste (o la que encuentren en oferta, no juzgo). ¡Mil gracias!</p>
+  <p class="thanks">MUCHAS GRACIAS Pao, por la EXCELENTE IDEA de compartir nuestra Wishlist de esta manera 👍🏻😁</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main class="wrap">
+  <section class="grid" id="grid"></section>
+</main>
+
+<footer>Precios de referencia de cada tienda al 27 de noviembre de 2026; pueden cambiar. Talla G en Liverpool / L en Greenlander.</footer>
+
+<script>
+{
+const items = [
+  {store:"Greenlander", name:"Chamarra capitonada con bolsa en pecho", detail:"Greenlander · azul marino · talla L",
+   price:1189.30, was:1699,
+   variants:[{label:"Azul marino", url:"https://greenlander.com.mx/products/chamarra-capitonada-para-hombre-con-bolsa-en-pecho-greenlander?variant=51432160002330",
+     img:"https://cdn.shopify.com/s/files/1/0687/1597/0842/files/chamarra-capitonada-para-hombre-con-bolsa-en-pecho-greenlander-greenlander-cw89-pol9000-navy-s-2805502.jpg?v=1765257733"}],
+   buttons:[{label:"Ver en Greenlander", url:"https://greenlander.com.mx/products/chamarra-capitonada-para-hombre-con-bolsa-en-pecho-greenlander?variant=51432160002330"}]},
+  {store:"Liverpool", name:"Chamarra capitonada London Retro con bolsillos", detail:"London Retro · azul marino · talla G",
+   price:1079.40, was:1799,
+   variants:[{img:"https://sp271.liverpool.com.mx/i/1206699708.jpg"}],
+   buttons:[{label:"Ver en Liverpool", url:"https://www.liverpool.com.mx/tienda/pdp/Chamarra-capitonada-London-Retro-con-bolsillos-para-hombre/1206699694?skuid=1206700323&color=azul+marino&size=g"}]},
+  {store:"Liverpool", name:"Chamarra capitonada cuello a contraste", detail:"Greenlander · azul marino · talla G",
+   price:1259.30, was:2399,
+   variants:[{img:"https://sp271.liverpool.com.mx/i/1189425542.jpg"}],
+   buttons:[{label:"Ver en Liverpool", url:"https://www.liverpool.com.mx/tienda/pdp/Chamarra-capitonada-Greenlander-cuello-a-contraste-para-hombre/99992183149?skuid=1189425593&color=azul+marino&size=g"}]},
+  {store:"Liverpool · Gap", name:"Chamarra capitonada Gap con bolsillos", detail:"Gap · azul marino · talla G",
+   price:1499.40, was:2499,
+   variants:[{img:"https://sp223.liverpool.com.mx/i/1200008240.jpg"}],
+   buttons:[
+     {label:"Liverpool", url:"https://www.liverpool.com.mx/tienda/pdp/Chamarra-capitonada-Gap-con-bolsillos-para-hombre/1200007316?skuid=1200008258&color=azul+marino&size=g"},
+     {label:"Gap", url:"https://www.gap.com.mx/tienda/pdp/Chamarra-capitonada-Gap-con-bolsillos-para-hombre/1200007316?skuid=1200008258&color=azul+marino&size=g", alt:true}]},
+  {store:"Greenlander", name:"Chamarra reversible de pluma ligera con gorro", detail:"Greenlander · talla L · elige color",
+   price:1274.25, was:1699,
+   variants:[
+     {label:"Azul marino", swatch:"#1d2a52", url:"https://greenlander.com.mx/products/chamarra-reversible-pluma-ligera-hombre-cw83pol8870?variant=46224218226970",
+      img:"https://cdn.shopify.com/s/files/1/0687/1597/0842/files/chamarra-reversible-de-pluma-ligera-para-hombre-con-gorro-greenlander-greenlander-cw83-pol8870-navy-oxford-s-8157241.webp?v=1794308299"},
+     {label:"Gris", swatch:"#b9bcc1", url:"https://greenlander.com.mx/products/chamarra-reversible-pluma-ligera-hombre-cw83pol8870?variant=46224218358042",
+      img:"https://cdn.shopify.com/s/files/1/0687/1597/0842/files/chamarra-reversible-de-pluma-ligera-para-hombre-con-gorro-greenlander-greenlander-cw83-pol8870-light-gray-mustard-s-4550470.webp?v=1794308299"}],
+   buttons:[{label:"Ver en Greenlander", url:"https://greenlander.com.mx/products/chamarra-reversible-pluma-ligera-hombre-cw83pol8870?variant=46224218226970", variantLink:true}]},
+  {store:"Liverpool", name:"Chamarra capitonada JBE con bolsillos", detail:"JBE · azul marino · talla G",
+   price:719.40, was:1199,
+   variants:[{img:"https://sp271.liverpool.com.mx/i/1191903389.jpg"}],
+   buttons:[{label:"Ver en Liverpool", url:"https://www.liverpool.com.mx/tienda/pdp/Chamarra-capitonada-Jbe-con-bolsillos-para-hombre/1191903305?skuid=1191903311&color=azul+marino&size=g"}]}
+];
+
+const fmt = n => "$" + n.toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const min = Math.min(...items.map(i => i.price));
+document.getElementById("stats").innerHTML =
+  `<span class="chip">${items.length} opciones</span><span class="chip">Desde ${fmt(min)}</span><span class="chip">Todas con descuento ✨</span>`;
+
+const grid = document.getElementById("grid");
+items.forEach((it, idx) => {
+  const off = Math.round((1 - it.price / it.was) * 100);
+  const v0 = it.variants[0];
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="pic">
+      <span class="num">${idx + 1}</span>
+      <span class="off">-${off}%</span>
+      <img src="${esc(v0.img)}" alt="${esc(it.name)}" loading="lazy" referrerpolicy="no-referrer">
+      <div class="fallback"><div><b>🧥</b>Foto disponible en la tienda</div></div>
+    </div>
+    <div class="body">
+      <span class="store">${esc(it.store)}</span>
+      <h2>${esc(it.name)}</h2>
+      <p class="detail">${esc(it.detail)}</p>
+      ${it.variants.length > 1 ? `<div class="swatches" role="group" aria-label="Color">${it.variants.map((v,i)=>
+        `<button type="button" data-i="${i}" aria-pressed="${i===0}"><i style="background:${v.swatch}"></i>${esc(v.label)}</button>`).join("")}</div>` : ""}
+      <div class="foot">
+        <div class="price">${fmt(it.price)} <s>${fmt(it.was)}</s></div>
+        <div class="btns">${it.buttons.map(b =>
+          `<a class="buy${b.alt ? " alt" : ""}" ${b.variantLink ? 'data-variant-link' : ''} href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.label)}</a>`).join("")}</div>
+      </div>
+    </div>`;
+  const pic = card.querySelector(".pic"), img = card.querySelector("img");
+  img.addEventListener("error", () => pic.classList.add("noimg"));
+  img.addEventListener("load", () => pic.classList.remove("noimg"));
+  card.querySelectorAll(".swatches button").forEach(btn => btn.addEventListener("click", () => {
+    const v = it.variants[+btn.dataset.i];
+    card.querySelectorAll(".swatches button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+    img.src = v.img;
+    const link = card.querySelector("[data-variant-link]");
+    if (link) link.href = v.url;
+  }));
+  grid.appendChild(card);
+});
+
+const flakes = document.getElementById("flakes");
+for (let i = 0; i < 22; i++) {
+  const s = document.createElement("span");
+  s.textContent = i % 3 ? "❄" : "✦";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.fontSize = (10 + Math.random() * 16) + "px";
+  s.style.animationDuration = (11 + Math.random() * 10) + "s";
+  s.style.animationDelay = (-Math.random() * 20) + "s";
+  flakes.appendChild(s);
+}
+}
+</script>
+</body>
+</html>
